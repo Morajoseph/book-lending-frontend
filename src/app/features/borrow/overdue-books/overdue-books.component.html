@@ -1,0 +1,58 @@
+<nav class="navbar navbar-dark bg-dark px-4">
+  <span class="navbar-brand"> Overdue Books</span>
+  <div class="d-flex gap-2">
+    <a routerLink="/books" class="btn btn-outline-light btn-sm">Book List</a>
+    <a routerLink="/book-management" class="btn btn-outline-warning btn-sm">Manage Books</a>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+  <h3 class="mb-4 text-danger"> Overdue Books</h3>
+
+  @if (isLoading) {
+    <div class="text-center">
+      <div class="spinner-border text-danger"></div>
+    </div>
+  }
+
+  @if (!isLoading) {
+    <div class="table-responsive">
+      <table class="table table-hover shadow-sm">
+        <thead class="table-danger">
+          <tr>
+            <th>Book Title</th>
+            <th>User</th>
+            <th>Borrow Date</th>
+            <th>Due Date</th>
+            <th>Days Overdue</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (borrow of overdueBooks; track borrow.id) {
+            <tr>
+              <td>{{ borrow.bookTitle }}</td>
+              <td>{{ borrow.userName }}</td>
+              <td>{{ borrow.borrowDate | date:'mediumDate' }}</td>
+              <td class="text-danger">{{ borrow.dueDate | date:'mediumDate' }}</td>
+              <td>
+                <span class="badge bg-danger">
+                  {{ getDaysOverdue(borrow.dueDate) }} days
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (overdueBooks.length === 0) {
+      <div class="text-center">
+        <div class="alert alert-success">
+          No overdue books!
+        </div>
+      </div>
+    }
+  }
+
+</div>

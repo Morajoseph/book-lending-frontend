@@ -1,0 +1,65 @@
+<nav class="navbar navbar-dark bg-dark px-4">
+  <span class="navbar-brand">Book Lending System</span>
+  <a routerLink="/books" class="btn btn-outline-light btn-sm">Back to Books</a>
+</nav>
+
+<div class="container mt-4">
+
+  @if (isLoading) {
+    <div class="text-center">
+      <div class="spinner-border text-primary"></div>
+    </div>
+  }
+
+  @if (!isLoading && book) {
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card shadow">
+          <div class="card-body p-4">
+
+            <h3 class="card-title">{{ book.title }}</h3>
+            <h6 class="text-muted mb-3">{{ book.author }}</h6>
+
+            <hr>
+
+            <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+            <p>
+              <strong>Status:</strong>
+              <span 
+                class="badge ms-2"
+                [ngClass]="book.isAvailable ? 'bg-success' : 'bg-danger'">
+                {{ book.isAvailable ? 'Available' : 'Not Available' }}
+              </span>
+            </p>
+
+            @if (message) {
+              <div class="alert mt-3" [ngClass]="'alert-' + messageType">
+                {{ message }}
+              </div>
+            }
+
+            @if (book.isAvailable) {
+              <button 
+                (click)="borrowBook()"
+                class="btn btn-primary w-100 mt-3"
+                [disabled]="isLoading">
+                @if (isLoading) {
+                  <span class="spinner-border spinner-border-sm me-2"></span>
+                }
+                Borrow Book
+              </button>
+            } @else {
+              <button 
+                class="btn btn-secondary w-100 mt-3"
+                disabled>
+                Not Available
+              </button>
+            }
+
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>

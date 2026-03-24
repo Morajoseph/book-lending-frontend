@@ -1,0 +1,96 @@
+<nav class="navbar navbar-dark bg-dark px-4">
+  <span class="navbar-brand"> Book Management</span>
+  <div class="d-flex gap-2">
+    <a routerLink="/books" class="btn btn-outline-light btn-sm">Book List</a>
+    <a routerLink="/overdue-books" class="btn btn-outline-danger btn-sm">Overdue Books</a>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+  @if (message) {
+    <div class="alert" [ngClass]="'alert-' + messageType">
+      {{ message }}
+    </div>
+  }
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3>Manage Books</h3>
+    <button (click)="openAddForm()" class="btn btn-success">+ Add Book</button>
+  </div>
+
+  @if (showForm) {
+    <div class="card shadow mb-4">
+      <div class="card-body">
+        <h5>{{ isEditing ? 'Edit Book' : 'Add New Book' }}</h5>
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control" [(ngModel)]="bookForm.title" placeholder="Book title">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Author</label>
+          <input type="text" class="form-control" [(ngModel)]="bookForm.author" placeholder="Author name">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">ISBN</label>
+          <input type="text" class="form-control" [(ngModel)]="bookForm.isbn" placeholder="ISBN">
+        </div>
+        <div class="d-flex gap-2">
+          <button (click)="saveBook()" class="btn btn-primary">
+            {{ isEditing ? 'Update' : 'Add' }}
+          </button>
+          <button (click)="closeForm()" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (isLoading) {
+    <div class="text-center">
+      <div class="spinner-border text-primary"></div>
+    </div>
+  }
+
+  @if (!isLoading) {
+    <div class="table-responsive">
+      <table class="table table-hover shadow-sm">
+        <thead class="table-dark">
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (book of books; track book.id) {
+            <tr>
+              <td>{{ book.title }}</td>
+              <td>{{ book.author }}</td>
+              <td>{{ book.isbn }}</td>
+              <td>
+                <span class="badge" [ngClass]="book.isAvailable ? 'bg-success' : 'bg-danger'">
+                  {{ book.isAvailable ? 'Available' : 'Not Available' }}
+                </span>
+              </td>
+              <td>
+                <div class="d-flex gap-2">
+                  <button (click)="openEditForm(book)" class="btn btn-warning btn-sm">Edit</button>
+                  <button (click)="deleteBook(book.id)" class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (books.length === 0) {
+      <div class="text-center text-muted">
+        <p>No books found</p>
+      </div>
+    }
+  }
+
+</div>

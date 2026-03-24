@@ -1,0 +1,53 @@
+<nav class="navbar navbar-dark bg-dark px-4">
+  <span class="navbar-brand">Book Lending System</span>
+  <div class="d-flex gap-2">
+    <a routerLink="/my-borrows" class="btn btn-outline-light btn-sm">My Borrows</a>
+    @if (isAdmin) {
+      <a routerLink="/book-management" class="btn btn-outline-warning btn-sm">Manage Books</a>
+      <a routerLink="/overdue-books" class="btn btn-outline-danger btn-sm">Overdue Books</a>
+    }
+    <button (click)="logout()" class="btn btn-outline-light btn-sm">Logout</button>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h3 class="mb-4">Available Books</h3>
+
+  @if (isLoading) {
+    <div class="text-center">
+      <div class="spinner-border text-primary"></div>
+    </div>
+  }
+
+  @if (!isLoading) {
+    <div class="row">
+      @for (book of books; track book.id) {
+        <div class="col-md-4 mb-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">{{ book.title }}</h5>
+              <p class="card-text text-muted">{{ book.author }}</p>
+              <span 
+                class="badge"
+                [ngClass]="book.isAvailable ? 'bg-success' : 'bg-danger'">
+                {{ book.isAvailable ? 'Available' : 'Not Available' }}
+              </span>
+            </div>
+            <div class="card-footer">
+              <a [routerLink]="['/books', book.id]" class="btn btn-primary btn-sm w-100">
+                View Details
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (books.length === 0) {
+      <div class="text-center text-muted">
+        <p>No books available</p>
+      </div>
+    }
+  }
+
+</div>

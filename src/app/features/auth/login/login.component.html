@@ -1,0 +1,67 @@
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow p-4" style="width: 400px;">
+    
+    <h2 class="text-center mb-4">Book Lending System</h2>
+    <h5 class="text-center text-muted mb-4">Login</h5>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input 
+          type="email" 
+          class="form-control"
+          [ngClass]="{'is-invalid': email.invalid && email.touched}"
+          [(ngModel)]="loginData.email" 
+          name="email"
+          #email="ngModel"
+          placeholder="Enter your email"
+          required
+          email>
+        <div class="invalid-feedback">
+          Please enter a valid email
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input 
+          type="password" 
+          class="form-control"
+          [ngClass]="{'is-invalid': password.invalid && password.touched}"
+          [(ngModel)]="loginData.password" 
+          name="password"
+          #password="ngModel"
+          placeholder="Enter your password"
+          required
+          minlength="8">
+        <div class="invalid-feedback">
+          Password must be at least 8 characters
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn btn-primary w-100"
+        [disabled]="isLoading || loginForm.invalid">
+        @if (isLoading) {
+          <span class="spinner-border spinner-border-sm me-2"></span>
+        }
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+    <p class="text-center mt-3">
+      Don't have an account? 
+      <a routerLink="/register">Register</a>
+    </p>
+
+  </div>
+</div>

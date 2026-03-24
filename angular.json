@@ -27,9 +27,12 @@
               }
             ],
             "styles": [
+              
               "src/styles.css"
             ],
-            "scripts": []
+            "scripts": [
+            
+            ]
           },
           "configurations": {
             "production": {
@@ -92,5 +95,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "22e8b059-33b1-4ee4-9da5-10635919be4f"
   }
 }

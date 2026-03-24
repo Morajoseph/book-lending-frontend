@@ -1,0 +1,79 @@
+<nav class="navbar navbar-dark bg-dark px-4">
+  <span class="navbar-brand"> My Borrows</span>
+  <a routerLink="/books" class="btn btn-outline-light btn-sm">Back to Books</a>
+</nav>
+
+<div class="container mt-4">
+
+  @if (message) {
+    <div class="alert" [ngClass]="'alert-' + messageType">
+      {{ message }}
+    </div>
+  }
+
+  <h3 class="mb-4">My Borrowed Books</h3>
+
+  @if (isLoading) {
+    <div class="text-center">
+      <div class="spinner-border text-primary"></div>
+    </div>
+  }
+
+  @if (!isLoading) {
+    <div class="row">
+      @for (borrow of borrows; track borrow.id) {
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100"
+            [ngClass]="{'border-danger': isOverdue(borrow.dueDate) && !borrow.isReturned}">
+            <div class="card-body">
+
+              <h5 class="card-title">{{ borrow.bookTitle }}</h5>
+
+              <p class="card-text">
+                <strong>Borrow Date:</strong>
+                {{ borrow.borrowDate | date:'mediumDate' }}
+              </p>
+
+              <p class="card-text">
+                <strong>Due Date:</strong>
+                <span [ngClass]="{'text-danger': isOverdue(borrow.dueDate) && !borrow.isReturned}">
+                  {{ borrow.dueDate | date:'mediumDate' }}
+                </span>
+              </p>
+
+              @if (isOverdue(borrow.dueDate) && !borrow.isReturned) {
+                <div class="alert alert-danger py-1 px-2 mt-2">
+                   Overdue!
+                </div>
+              }
+
+              <span class="badge" [ngClass]="borrow.isReturned ? 'bg-success' : 'bg-warning text-dark'">
+                {{ borrow.isReturned ? 'Returned' : 'Active' }}
+              </span>
+
+            </div>
+
+            @if (!borrow.isReturned) {
+              <div class="card-footer">
+                <button
+                  (click)="returnBook(borrow.id)"
+                  class="btn btn-primary btn-sm w-100"
+                  [disabled]="isLoading">
+                  Return Book
+                </button>
+              </div>
+            }
+
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (borrows.length === 0) {
+      <div class="text-center text-muted">
+        <p>You have no borrowed books</p>
+      </div>
+    }
+  }
+
+</div>

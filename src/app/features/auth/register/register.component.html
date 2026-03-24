@@ -1,0 +1,96 @@
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="card shadow p-4" style="width: 400px;">
+    
+    <h2 class="text-center mb-4">Book Lending System</h2>
+    <h5 class="text-center text-muted mb-4">Register</h5>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input 
+          type="text" 
+          class="form-control"
+          [ngClass]="{'is-invalid': fullName.invalid && fullName.touched}"
+          [(ngModel)]="registerData.fullName" 
+          name="fullName"
+          #fullName="ngModel"
+          placeholder="Enter your full name"
+          required
+          minlength="3">
+        <div class="invalid-feedback">
+          Name must be at least 3 characters
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input 
+          type="email" 
+          class="form-control"
+          [ngClass]="{'is-invalid': email.invalid && email.touched}"
+          [(ngModel)]="registerData.email" 
+          name="email"
+          #email="ngModel"
+          placeholder="Enter your email"
+          required
+          email>
+        <div class="invalid-feedback">
+          Please enter a valid email
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input 
+          type="password" 
+          class="form-control"
+          [ngClass]="{'is-invalid': password.invalid && password.touched}"
+          [(ngModel)]="registerData.password" 
+          name="password"
+          #password="ngModel"
+          placeholder="Enter your password"
+          required
+          minlength="8"
+          pattern="(?=.*[0-9])(?=.*[a-zA-Z]).{8,}">
+        <div class="invalid-feedback">
+          Password must be at least 8 characters and contain a number
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Role</label>
+        <select 
+          class="form-select" 
+          [(ngModel)]="registerData.role" 
+          name="role">
+          <option value="Member">Member</option>
+          <option value="Admin">Admin</option>
+        </select>
+      </div>
+
+      <button 
+        type="submit" 
+        class="btn btn-primary w-100"
+        [disabled]="isLoading || registerForm.invalid">
+        @if (isLoading) {
+          <span class="spinner-border spinner-border-sm me-2"></span>
+        }
+        {{ isLoading ? 'Registering...' : 'Register' }}
+      </button>
+
+    </form>
+
+    <p class="text-center mt-3">
+      Already have an account? 
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+</div>
